@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awaaz Saathi · आवाज़ साथी</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎙️</span>
+      <div>
+        <h1>Awaaz Saathi <span class="hi">आवाज़ साथी</span></h1>
+        <p class="tag">Fill forms by speaking, in your own language · <span class="hi">अपनी भाषा में बोलकर फ़ॉर्म भरिए</span></p>
+      </div>
+    </div>
+    <span id="demoBadge" class="badge demo" hidden>DEMO</span>
+  </header>
+
+  <div id="demoBanner" class="banner" hidden>
+    <b>Demo mode.</b> A fictional, scripted conversation in Hindi plays when you press the mic or the "next line" button. No API key needed. Everything else (voice read-back, number masking, checks, printing) is real.
+  </div>
+
+  <main>
+    <!-- Step 1: choose language and form -->
+    <section id="setup" class="card">
+      <h2><span class="step">1</span> Choose your language <span class="hi">· अपनी भाषा चुनिए</span></h2>
+      <div id="langs" class="chips" role="radiogroup" aria-label="Language"></div>
+
+      <h2><span class="step">2</span> Choose a form <span class="hi">· फ़ॉर्म चुनिए</span></h2>
+      <div id="forms" class="forms" role="radiogroup" aria-label="Form"></div>
+
+      <button id="startBtn" class="big primary" disabled>▶ Start · <span class="hi">शुरू करें</span></button>
+      <p class="fine">These are <b>practice forms</b> based on common fields. Nothing is ever submitted to a government website.</p>
+    </section>
+
+    <!-- Step 2: the conversation and the live form -->
+    <section id="fill" hidden>
+      <div class="grid">
+        <div class="card convo">
+          <div class="convo-head">
+            <h2 id="formTitle"></h2>
+            <label class="toggle"><input type="checkbox" id="autoSpeak" checked> 🔊 Speak replies</label>
+            <label class="toggle"><input type="checkbox" id="handsFree"> 🔁 Hands-free</label>
+          </div>
+          <div id="chat" class="chat" aria-live="polite"></div>
+
+          <div class="mic-row">
+            <button id="micBtn" class="mic" aria-label="Press and speak">🎙️</button>
+            <div class="mic-side">
+              <div id="micStatus" class="mic-status">Press the mic and speak · <span class="hi">माइक दबाकर बोलिए</span></div>
+              <div id="interim" class="interim"></div>
+              <button id="demoNext" class="chip demo-next" hidden></button>
+            </div>
+          </div>
+
+          <form id="typeForm" class="type-row">
+            <input id="typeInput" type="text" autocomplete="off" placeholder="Or type here · या यहाँ लिखिए">
+            <button type="submit" class="secondary">Send</button>
+          </form>
+          <p id="noVoice" class="fine warn" hidden>Voice input needs Chrome, Edge or Safari. You can type instead.</p>
+        </div>
+
+        <div class="card sheet">
+          <div class="sheet-head">
+            <h2>📝 Your form · <span class="hi">आपका फ़ॉर्म</span></h2>
+            <span id="privacyBadge" class="badge lock" hidden></span>
+          </div>
+          <div id="progress" class="progress"><div id="progressBar"></div></div>
+          <ol id="fields" class="fields"></ol>
+          <div id="warnings"></div>
+          <div class="actions">
+            <button id="readBtn" class="big">🔊 Read it back · <span class="hi">पढ़कर सुनाइए</span></button>
+            <button id="confirmBtn" class="big primary" disabled>✅ All correct · <span class="hi">सब सही है</span></button>
+            <a id="printLink" class="big secondary link" target="_blank" rel="noopener">🖨️ Practice copy</a>
+            <button id="forgetBtn" class="danger">🗑️ Forget me · <span class="hi">मेरी जानकारी मिटाइए</span></button>
+          </div>
+          <div id="readback" class="readback" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <details>
+      <summary>🔒 Privacy · <span class="hi">आपकी जानकारी</span></summary>
+      <ul>
+        <li>Your voice is turned into text by your browser's speech service. In Chrome and Edge this sends the audio to Google or Microsoft. Typing avoids this.</li>
+        <li>Aadhaar and mobile numbers are found on this server and replaced with placeholders such as <code>[AADHAAR_1]</code> <b>before</b> the text is sent to Claude, so the AI model never sees them.</li>
+        <li>Corrections you type in the form go straight into the form and are never sent to Claude.</li>
+        <li>Nothing is saved to disk or a database. A form is forgotten after 30 minutes, when the server restarts, or when you press "Forget me".</li>
+        <li>Never share an OTP, PIN, password or card number with anyone, including this app.</li>
+      </ul>
+    </details>
+    <p>Awaaz Saathi fills <b>practice copies</b> only. It is not a government service, cannot submit applications and does not guarantee approval. Built with Claude.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

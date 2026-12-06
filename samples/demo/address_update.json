@@ -1,0 +1,170 @@
+{
+ "form_id": "address_update",
+ "lang": "hi",
+ "note": "Fictional demo conversation. Names, addresses and numbers are made up; Aadhaar numbers are test-style numbers starting 9999.",
+ "steps": [
+  {
+   "say": "मेरा नाम सुनीता देवी है",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "full_name",
+      "value": "Sunita Devi",
+      "spoken_back": "सुनीता देवी",
+      "heard_as": "सुनीता देवी",
+      "confidence": "high"
+     }
+    ],
+    "reply": "धन्यवाद सुनीता जी। अब अपना आधार नंबर और मोबाइल नंबर बताइए।",
+    "asking_for": [
+     "aadhaar_number",
+     "mobile"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "आधार नंबर 9999 2211 4384 है और मोबाइल 98765 4321",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "aadhaar_number",
+      "value": "[AADHAAR_1]",
+      "spoken_back": "[AADHAAR_1]",
+      "heard_as": "आधार नंबर [AADHAAR_1]",
+      "confidence": "high"
+     },
+     {
+      "field_id": "mobile",
+      "value": "987654321",
+      "spoken_back": "98765 4321",
+      "heard_as": "मोबाइल 98765 4321",
+      "confidence": "medium"
+     }
+    ],
+    "reply": "आधार नंबर लिख लिया।",
+    "asking_for": [
+     "mobile"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "सॉरी, मोबाइल नंबर है 98765 43210",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "mobile",
+      "value": "[MOBILE_1]",
+      "spoken_back": "[MOBILE_1]",
+      "heard_as": "मोबाइल नंबर है [MOBILE_1]",
+      "confidence": "high"
+     }
+    ],
+    "reply": "ठीक है, मोबाइल नंबर लिख लिया। अब नए घर का पता बताइए: मकान नंबर और गली या मोहल्ला।",
+    "asking_for": [
+     "house",
+     "street"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "मकान नंबर 45, गांधी नगर, पास में हनुमान मंदिर है",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "house",
+      "value": "45",
+      "spoken_back": "45",
+      "heard_as": "मकान नंबर 45",
+      "confidence": "high"
+     },
+     {
+      "field_id": "street",
+      "value": "Gandhi Nagar",
+      "spoken_back": "गांधी नगर",
+      "heard_as": "गांधी नगर",
+      "confidence": "high"
+     },
+     {
+      "field_id": "landmark",
+      "value": "Near Hanuman Mandir",
+      "spoken_back": "हनुमान मंदिर के पास",
+      "heard_as": "पास में हनुमान मंदिर है",
+      "confidence": "high"
+     }
+    ],
+    "reply": "बहुत अच्छा। अब गाँव या शहर, ज़िला, राज्य और पिन कोड बताइए। पिन कोड छह अंकों का डाक नंबर होता है।",
+    "asking_for": [
+     "village_town",
+     "district"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "शहर सीतापुर, ज़िला भी सीतापुर, उत्तर प्रदेश, पिन कोड 261001",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "village_town",
+      "value": "Sitapur",
+      "spoken_back": "सीतापुर",
+      "heard_as": "शहर सीतापुर",
+      "confidence": "high"
+     },
+     {
+      "field_id": "district",
+      "value": "Sitapur",
+      "spoken_back": "सीतापुर",
+      "heard_as": "ज़िला भी सीतापुर",
+      "confidence": "high"
+     },
+     {
+      "field_id": "state",
+      "value": "Uttar Pradesh",
+      "spoken_back": "उत्तर प्रदेश",
+      "heard_as": "उत्तर प्रदेश",
+      "confidence": "high"
+     },
+     {
+      "field_id": "pincode",
+      "value": "261001",
+      "spoken_back": "2 6 1 0 0 1",
+      "heard_as": "पिन कोड 261001",
+      "confidence": "high"
+     }
+    ],
+    "reply": "धन्यवाद। आख़िरी सवाल: पते के सबूत के लिए आपके पास कौन सा कागज़ है? जैसे राशन कार्ड, वोटर आईडी, बैंक पासबुक या बिजली का बिल।",
+    "asking_for": [
+     "proof_document"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "मेरे पास बिजली का बिल है",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "proof_document",
+      "value": "Electricity bill",
+      "spoken_back": "बिजली का बिल",
+      "heard_as": "बिजली का बिल",
+      "confidence": "high"
+     }
+    ],
+    "reply": "ठीक है, सारे ज़रूरी खाने भर गए हैं। अब पूरा फ़ॉर्म एक बार सुन लीजिए और जाँच लीजिए।",
+    "asking_for": [],
+    "unclear": [],
+    "wants_to_review": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "form_id": "ration_card",
+ "lang": "hi",
+ "note": "Fictional demo conversation. Names, addresses and numbers are made up; Aadhaar numbers are test-style numbers starting 9999.",
+ "steps": [
+  {
+   "say": "नमस्ते, मेरा नाम राजेश यादव है, मैं ही घर का मुखिया हूँ",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "head_of_family",
+      "value": "Rajesh Yadav",
+      "spoken_back": "राजेश यादव",
+      "heard_as": "राजेश यादव",
+      "confidence": "high"
+     }
+    ],
+    "reply": "नमस्ते राजेश जी। फ़ॉर्म में लिंग पूछा गया है: महिला, पुरुष या ट्रांसजेंडर? और अपनी जन्म तिथि बताइए।",
+    "asking_for": [
+     "gender",
+     "date_of_birth"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "पुरुष, मेरा जन्म 15 अगस्त 1982 को हुआ था",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "gender",
+      "value": "Male",
+      "spoken_back": "पुरुष",
+      "heard_as": "पुरुष",
+      "confidence": "high"
+     },
+     {
+      "field_id": "date_of_birth",
+      "value": "15/08/1982",
+      "spoken_back": "15 अगस्त 1982",
+      "heard_as": "15 अगस्त 1982",
+      "confidence": "high"
+     }
+    ],
+    "reply": "ठीक है। अब अपना मोबाइल नंबर बताइए।",
+    "asking_for": [
+     "mobile"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "मोबाइल नंबर 76543 21098",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "mobile",
+      "value": "[MOBILE_1]",
+      "spoken_back": "[MOBILE_1]",
+      "heard_as": "मोबाइल नंबर [MOBILE_1]",
+      "confidence": "high"
+     }
+    ],
+    "reply": "मोबाइल नंबर लिख लिया। अब अपना पूरा पता बताइए: मकान नंबर, गली या वार्ड, गाँव या शहर, ज़िला, राज्य और पिन कोड।",
+    "asking_for": [
+     "address",
+     "district"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "मकान नंबर 12, वार्ड नंबर 3, रामपुर गाँव, ज़िला गया, बिहार, पिन 823001",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "address",
+      "value": "House No. 12, Ward No. 3, Rampur Village",
+      "spoken_back": "मकान नंबर 12, वार्ड नंबर 3, रामपुर गाँव",
+      "heard_as": "मकान नंबर 12, वार्ड नंबर 3, रामपुर गाँव",
+      "confidence": "high"
+     },
+     {
+      "field_id": "district",
+      "value": "Gaya",
+      "spoken_back": "गया",
+      "heard_as": "ज़िला गया",
+      "confidence": "high"
+     },
+     {
+      "field_id": "state",
+      "value": "Bihar",
+      "spoken_back": "बिहार",
+      "heard_as": "बिहार",
+      "confidence": "high"
+     },
+     {
+      "field_id": "pincode",
+      "value": "823001",
+      "spoken_back": "8 2 3 0 0 1",
+      "heard_as": "पिन 823001",
+      "confidence": "high"
+     }
+    ],
+    "reply": "धन्यवाद। परिवार में कुल कितने लोग हैं, और पूरे परिवार की आमदनी कितनी है?",
+    "asking_for": [
+     "family_members",
+     "annual_income"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "हम पाँच लोग हैं, महीने के करीब आठ हज़ार रुपये कमाते हैं",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "family_members",
+      "value": "5",
+      "spoken_back": "पाँच",
+      "heard_as": "हम पाँच लोग हैं",
+      "confidence": "high"
+     },
+     {
+      "field_id": "annual_income",
+      "value": "96000",
+      "spoken_back": "96,000 रुपये साल के",
+      "heard_as": "महीने के करीब आठ हज़ार रुपये",
+      "confidence": "medium"
+     }
+    ],
+    "reply": "महीने के आठ हज़ार यानी साल के 96,000 रुपये लिखे हैं। कौन सा कार्ड चाहिए: APL, BPL, अंत्योदय, या पता नहीं? और क्या घर में गैस कनेक्शन है?",
+    "asking_for": [
+     "card_category",
+     "lpg_connection"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "बीपीएल कार्ड चाहिए, गैस कनेक्शन है",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "card_category",
+      "value": "BPL",
+      "spoken_back": "बीपीएल",
+      "heard_as": "बीपीएल कार्ड",
+      "confidence": "high"
+     },
+     {
+      "field_id": "lpg_connection",
+      "value": "Yes",
+      "spoken_back": "हाँ",
+      "heard_as": "गैस कनेक्शन है",
+      "confidence": "high"
+     }
+    ],
+    "reply": "ठीक है, सारे ज़रूरी खाने भर गए हैं। अब पूरा फ़ॉर्म एक बार सुन लीजिए और जाँच लीजिए।",
+    "asking_for": [],
+    "unclear": [],
+    "wants_to_review": true
+   }
+  }
+ ]
+}

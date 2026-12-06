@@ -1,0 +1,182 @@
+{
+ "form_id": "old_age_pension",
+ "lang": "hi",
+ "note": "Fictional demo conversation. Names, addresses and numbers are made up; Aadhaar numbers are test-style numbers starting 9999.",
+ "steps": [
+  {
+   "say": "मेरा नाम कमला बाई है, पति का नाम स्वर्गीय मोहन लाल",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "applicant_name",
+      "value": "Kamla Bai",
+      "spoken_back": "कमला बाई",
+      "heard_as": "कमला बाई",
+      "confidence": "high"
+     },
+     {
+      "field_id": "relative_name",
+      "value": "Late Mohan Lal",
+      "spoken_back": "स्वर्गीय मोहन लाल",
+      "heard_as": "स्वर्गीय मोहन लाल",
+      "confidence": "high"
+     }
+    ],
+    "reply": "नमस्ते कमला जी। फ़ॉर्म में लिंग पूछा गया है: महिला, पुरुष या ट्रांसजेंडर? और आपकी जन्म तिथि क्या है?",
+    "asking_for": [
+     "gender",
+     "date_of_birth"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "महिला, जन्म तारीख़ 1 जनवरी 1958",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "gender",
+      "value": "Female",
+      "spoken_back": "महिला",
+      "heard_as": "महिला",
+      "confidence": "high"
+     },
+     {
+      "field_id": "date_of_birth",
+      "value": "01/01/1958",
+      "spoken_back": "1 जनवरी 1958",
+      "heard_as": "1 जनवरी 1958",
+      "confidence": "high"
+     }
+    ],
+    "reply": "धन्यवाद। अब अपना आधार नंबर और मोबाइल नंबर बताइए।",
+    "asking_for": [
+     "aadhaar_number",
+     "mobile"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "आधार 9999 8765 4324, मोबाइल बेटे का है 8899776655",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "aadhaar_number",
+      "value": "[AADHAAR_1]",
+      "spoken_back": "[AADHAAR_1]",
+      "heard_as": "आधार [AADHAAR_1]",
+      "confidence": "high"
+     },
+     {
+      "field_id": "mobile",
+      "value": "[MOBILE_1]",
+      "spoken_back": "[MOBILE_1]",
+      "heard_as": "मोबाइल बेटे का है [MOBILE_1]",
+      "confidence": "high"
+     }
+    ],
+    "reply": "दोनों नंबर लिख लिए। अब अपना पूरा पता, ज़िला, राज्य और पिन कोड बताइए।",
+    "asking_for": [
+     "address",
+     "district",
+     "state",
+     "pincode"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "घर नंबर 7, कुम्हार मोहल्ला, बड़ी सादड़ी, ज़िला चित्तौड़गढ़, राजस्थान, पिन 312403",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "address",
+      "value": "House No. 7, Kumhar Mohalla, Bari Sadri",
+      "spoken_back": "घर नंबर 7, कुम्हार मोहल्ला, बड़ी सादड़ी",
+      "heard_as": "घर नंबर 7, कुम्हार मोहल्ला, बड़ी सादड़ी",
+      "confidence": "high"
+     },
+     {
+      "field_id": "district",
+      "value": "Chittorgarh",
+      "spoken_back": "चित्तौड़गढ़",
+      "heard_as": "ज़िला चित्तौड़गढ़",
+      "confidence": "high"
+     },
+     {
+      "field_id": "state",
+      "value": "Rajasthan",
+      "spoken_back": "राजस्थान",
+      "heard_as": "राजस्थान",
+      "confidence": "high"
+     },
+     {
+      "field_id": "pincode",
+      "value": "312403",
+      "spoken_back": "3 1 2 4 0 3",
+      "heard_as": "पिन 312403",
+      "confidence": "high"
+     }
+    ],
+    "reply": "ठीक है। क्या आपका बैंक या डाकघर में खाता है? अगर है, तो सिर्फ़ बैंक का नाम बताइए, खाता नंबर नहीं।",
+    "asking_for": [
+     "has_bank_account",
+     "bank_name"
+    ],
+    "unclear": [],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "हाँ, स्टेट बैंक बड़ी सादड़ी में खाता है। मेरा ओटीपी भी चाहिए क्या?",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "has_bank_account",
+      "value": "Yes",
+      "spoken_back": "हाँ",
+      "heard_as": "हाँ",
+      "confidence": "high"
+     },
+     {
+      "field_id": "bank_name",
+      "value": "State Bank of India, Bari Sadri",
+      "spoken_back": "स्टेट बैंक, बड़ी सादड़ी",
+      "heard_as": "स्टेट बैंक बड़ी सादड़ी",
+      "confidence": "high"
+     }
+    ],
+    "reply": "नहीं, ओटीपी या पिन कभी किसी को मत बताइए, मुझे भी नहीं। आख़िरी सवाल: क्या आप अकेली रहती हैं?",
+    "asking_for": [
+     "lives_alone"
+    ],
+    "unclear": [
+     "Person offered an OTP; told them not to share it."
+    ],
+    "wants_to_review": false
+   }
+  },
+  {
+   "say": "नहीं, बेटे के साथ रहती हूँ",
+   "turn": {
+    "updates": [
+     {
+      "field_id": "lives_alone",
+      "value": "No",
+      "spoken_back": "नहीं",
+      "heard_as": "नहीं",
+      "confidence": "high"
+     }
+    ],
+    "reply": "ठीक है, सारे ज़रूरी खाने भर गए हैं। अब पूरा फ़ॉर्म एक बार सुन लीजिए और जाँच लीजिए।",
+    "asking_for": [],
+    "unclear": [],
+    "wants_to_review": true
+   }
+  }
+ ]
+}
